@@ -3876,7 +3876,7 @@ function nsEach(list, limit, fn){
 /* 창원시 정류장 전체(약 1,700곳) — 12시간 캐시 */
 function nsStops(){
   try {
-    const raw = localStorage.getItem('changwon_stops_v1');
+    const raw = localStorage.getItem('changwon_stops_v2');
     if (raw){
       const o = JSON.parse(raw);
       if (o && o.full && o.v && o.v.length && Date.now() - o.t < 30 * 24 * 3600 * 1000) return Promise.resolve(o.v);
@@ -3891,7 +3891,7 @@ function nsStops(){
       lat: Number(s.gpslati), lng: Number(s.gpslong)
     })).filter(s => s.id && s.nm && isFinite(s.lat) && isFinite(s.lng));
     const full = parts[0].length > 0 && (parts[0].length < 1000 || (p2ok && parts[1].length > 0));
-    if (full) { try { localStorage.setItem('changwon_stops_v1', JSON.stringify({ t:Date.now(), v:v, full:true })); } catch(e){} }
+    if (full) { try { localStorage.setItem('changwon_stops_v2', JSON.stringify({ t:Date.now(), v:v, full:true })); } catch(e){} }
     return v;
   });
 }
