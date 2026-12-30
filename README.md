@@ -1,6 +1,6 @@
 # 창원시 생활정보
 
-https://seosan-info.github.io/changwon/
+https://today-local.com/changwon/
 
 ## 파일 구조 (2026-12-14 경량화)
 - `index.html`: 화면 골격·메타만 남긴 130KB 문서 (Googlebot URL당 HTML 2MB 제한 대응)
